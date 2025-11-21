@@ -1,0 +1,696 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #B88E2F; /* Accent color */
+    --text-color-dark: #333333;
+    --text-color-light: #666666;
+    --hero-bg-color: #F8F4E8; /* Light beige background */
+    --font-family: 'Arial', sans-serif; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.class
+
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color-dark);
+}
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+.nav-link{
+    text-decoration: none;
+}
+.container {
+    width: 80%; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Header & Navigation Styles --- */
+.header {
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0; 
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ... (Include the rest of the Header CSS from previous answers) ... */
+
+/* --- Hero Section Styles --- */
+.hero-section {
+    padding: 50px 0;
+}
+
+.hero-content {
+    display: flex;
+    width: 90%; 
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    min-height: 500px; 
+}
+
+.hero-image-container {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text-box {
+    background-color: var(--hero-bg-color);
+    padding: 50px;
+    position: absolute;
+    top: 50px; 
+    right: 0;
+    width: 45%; 
+    min-height: 400px;
+}
+
+.headline {
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.buy-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 40px;
+}
+
+/* --- Categories Section Styles --- */
+.categories-section {
+    padding: 80px 0 20px 0; /* Adjusted padding to separate from the hero */
+    text-align: center; 
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: var(--text-color-light);
+    margin-bottom: 50px; /* Space before the actual categories grid starts */
+}
+
+/* ... (Include the rest of the Categories Grid CSS if needed) ... */
+
+/* --- Product Listing Section Styles --- */
+.products-section {
+    padding: 50px 0 100px 0;
+    text-align: center;
+}
+
+.product-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--text-color-dark);
+    margin-bottom: 50px;
+}
+
+.product-grid {
+    display: grid;
+    /* Sets up a 4-column grid for desktop viewing */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+    margin-bottom: 50px;
+}
+
+.product-card {
+    position: relative; /* Needed for positioning the badge and overlay */
+    background-color: #f4f4f4; /* Light background for the card */
+    text-align: left;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 300px; /* Example fixed height for images */
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Badges (New, Discount) --- */
+.badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.discount-badge {
+    background-color: #e97171; /* Reddish color for sale */
+}
+
+.new-badge {
+    background-color: #2ec1ac; /* Greenish/Teal color for new */
+}
+
+/* --- Product Info --- */
+.product-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-bottom: 5px;
+}
+
+.product-description {
+    font-size: 16px;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+}
+
+.price-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.current-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+.old-price {
+    font-size: 16px;
+    color: #b0b0b0;
+    text-decoration: line-through;
+}
+
+/* --- Show More Button --- */
+.show-more-wrapper {
+    text-align: center;
+}
+
+.show-more-button {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.show-more-button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    .product-grid {
+        /* Change to 3 columns on tablet/smaller desktop */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        /* Change to 2 columns on tablet/mobile landscape */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        /* Change to 1 column on mobile portrait */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Product Card Overlay for Hover State --- */
+
+.product-card {
+    /* Existing styles: position: relative; background-color: #f4f4f4; */
+    cursor: pointer;
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(51, 51, 51, 0.6); /* Semi-transparent dark overlay */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0; /* Hidden by default */
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 5;
+}
+
+/* Show overlay on card hover */
+.product-card:hover .product-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Hide product info and price slightly on hover */
+.product-card:hover .product-info {
+    /* Optional: you might dim the text or slightly push it down/up */
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+    background-color: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Share/Compare/Like Links */
+.overlay-links {
+    display: flex;
+    gap: 20px;
+}
+
+.overlay-links a {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.overlay-links a:hover {
+    color: var(--primary-color);
+}
+/* --- Inspiration Section Styles --- */
+.inspiration-section {
+    background-color: var(--hero-bg-color); /* Use the light beige background */
+    padding: 80px 0;
+}
+
+.inspiration-content {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start; /* Align content to the top */
+}
+
+/* --- Left Text Block --- */
+.inspiration-text {
+    flex: 0 0 30%; /* Fixed width for the text block */
+    padding-top: 50px;
+}
+
+.inspiration-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--text-color-dark);
+    margin-bottom: 10px;
+}
+
+.inspiration-description {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color-light);
+    margin-bottom: 25px;
+}
+
+.explore-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: opacity 0.3s;
+}
+
+/* --- Right Image Carousel/Slider --- */
+.inspiration-carousel {
+    flex: 1; 
+    display: flex;
+    position: relative;
+    /* Defines the area the two images will occupy */
+    height: 450px; 
+}
+
+.main-image-slide {
+    position: relative;
+    width: 65%; /* Main image takes up most of the space */
+    height: 100%;
+}
+
+.inspiration-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-image-slide {
+    position: absolute;
+    right: 0;
+    top: 50px; /* Offset the preview image down from the top */
+    width: 40%; /* Preview image width */
+    height: 80%;
+    overflow: hidden;
+    z-index: 2; /* Ensure the preview is on top of the main image's edge */
+}
+
+.inspiration-image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Room Info Box (Overlay on Main Image) --- */
+.room-info-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: rgba(255, 255, 255, 0.85); /* Semi-transparent white box */
+    padding: 15px 25px;
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    width: 250px;
+    z-index: 3;
+}
+
+.room-label {
+    display: flex;
+    flex-direction: column;
+}
+
+.room-number {
+    font-size: 16px;
+    color: var(--text-color-light);
+}
+
+.room-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.room-type {
+    font-size: 16px;
+    color: var(--text-color-light);
+    margin-right: auto;
+}
+
+.info-arrow {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 20px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* --- Carousel Dots --- */
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: calc(65% + 20px); /* Position the dots next to the main image */
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(184, 142, 47, 0.4); /* Faded primary color */
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: var(--primary-color);
+    width: 30px; /* Active dot is wider/longer */
+    border-radius: 5px;
+}
+
+/* --- Sharing CTA Section --- */
+.sharing-cta {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.sharing-text {
+    font-size: 20px;
+    color: var(--text-color-dark);
+}
+
+/* --- Responsive Adjustments (Crucial for this section) --- */
+@media (max-width: 992px) {
+    .inspiration-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .inspiration-text {
+        flex: 1;
+        width: 100%;
+        padding-top: 0;
+        margin-bottom: 40px;
+    }
+    .inspiration-carousel {
+        height: 400px;
+    }
+    .carousel-dots {
+        /* Re-center the dots below the main image area */
+        left: 50%; 
+        transform: translateX(-50%);
+    }
+}/* --- Photo Grid / Inspiration Gallery Styles --- */
+.photo-gallery {
+    padding-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Create a grid with 6 equal columns */
+    grid-template-columns: repeat(6, 1fr); 
+    grid-template-rows: repeat(2, 250px); /* Two rows, each 250px high */
+    gap: 10px;
+}
+
+.gallery-item {
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+/* Specific Grid Layout Rules for the Design Look */
+.item-1 {
+    grid-column: span 1; /* Takes 1 column */
+    grid-row: span 2; /* Takes both rows (Vertical Tall Image) */
+}
+
+.item-2 {
+    grid-column: span 2; /* Wide Image */
+    grid-row: span 1;
+}
+
+.item-3 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.item-4 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.item-5 {
+    grid-column: span 2; /* Wide Image */
+    grid-row: span 1;
+}
+
+.item-6 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.item-7 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+    border-top: 1px solid #d9d9d9;
+    padding-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 50px;
+}
+
+.footer-col {
+    padding: 0 15px;
+}
+
+/* Column 1: Logo and Address */
+.footer-info {
+    flex: 2; /* Takes up more space */
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.address {
+    font-size: 16px;
+    color: var(--text-color-light);
+    line-height: 1.5;
+}
+
+/* Columns 2 & 3: Links */
+.footer-links, .footer-help {
+    flex: 1;
+}
+
+.footer-links h4, .footer-help h4, .footer-newsletter h4 {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color-light);
+    margin-bottom: 30px;
+}
+
+.footer-links ul, .footer-help ul {
+    list-style: none;
+}
+
+.footer-links li, .footer-help li {
+    margin-bottom: 20px;
+}
+
+.footer-links a, .footer-help a {
+    font-size: 16px;
+    color: var(--text-color-dark);
+}
+
+/* Column 4: Newsletter */
+.footer-newsletter {
+    flex: 1.5;
+}
+
+.subscribe-form {
+    display: flex;
+    gap: 10px;
+    /* This section is simplified; in a real build, it would need complex flex/grid alignment */
+}
+
+.subscribe-form input {
+    border: none;
+    border-bottom: 1px solid var(--text-color-dark);
+    padding: 5px 0;
+    width: 60%;
+    background: transparent;
+}
+
+.subscribe-form button {
+    border: none;
+    border-bottom: 1px solid var(--text-color-dark);
+    background: transparent;
+    font-weight: bold;
+    color: var(--text-color-dark);
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+/* Footer Bottom (Copyright) */
+.footer-bottom {
+    border-top: 1px solid #d9d9d9;
+    padding: 20px 0;
+}
+
+.footer-bottom p {
+    font-size: 16px;
+    color: var(--text-color-dark);
+}
+
+/* --- Responsive Adjustments for Footer --- */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .footer-info {
+        flex: 100%; /* Full width for logo/address */
+    }
+
+    .footer-links, .footer-help, .footer-newsletter {
+        flex: 1 1 45%; /* Two columns per row on tablet */
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-links, .footer-help, .footer-newsletter {
+        flex: 100%; /* Stack all columns on mobile */
+    }
+}
+
+
